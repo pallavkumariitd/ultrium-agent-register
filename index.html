@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultrium — Agent Register</title>
+<meta name="description" content="Ultrium's medical agents: which are trained, how they score, and a place to ask the trained ones a question.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">Ultrium</span>
+    <span class="brand-sub">Agent Register</span>
+  </div>
+  <div class="masthead-meta mono" id="meta">Loading register…</div>
+  <button class="index-toggle" id="indexToggle" aria-controls="index" aria-expanded="false">Index</button>
+</header>
+
+<div class="shell">
+  <nav class="index" id="index" aria-label="Agents">
+    <label class="find">
+      <span class="sr">Find an agent</span>
+      <input id="find" type="search" placeholder="Find an agent" autocomplete="off">
+    </label>
+    <div class="legend mono">
+      <span><i class="dot on"></i>Weights trained</span>
+      <span><i class="dot"></i>Not available</span>
+    </div>
+    <div id="groups"></div>
+  </nav>
+
+  <main class="sheet" id="sheet" tabindex="-1"></main>
+</div>
+
+<footer class="colophon">
+  <p><strong>Research preview.</strong> These are experimental models under development by Ultrium with IIT Delhi.
+  Answers can be wrong. They are not medical advice, and must not be used to diagnose or treat anyone.</p>
+  <p class="mono">Base model BioMistral-7B · 4-bit, served from Ultrium’s own server</p>
+</footer>
+
+<template id="tpl-trained">
+  <section class="sheet-head">
+    <p class="kicker mono"></p>
+    <h1 class="title"></h1>
+    <p class="status on"><i class="dot on"></i>Weights trained</p>
+    <dl class="facts mono"></dl>
+  </section>
+
+  <section class="scores">
+    <h2 class="label mono">Held-out test scores</h2>
+    <table class="score-table">
+      <thead><tr><th>Test</th><th class="num">Questions</th><th>Base → agent</th><th class="num">Change</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">Accuracy on public exam questions the agent never saw in training. “Base” is plain BioMistral-7B.</p>
+  </section>
+
+  <section class="dialogue">
+    <h2 class="label mono">Ask the agent</h2>
+    <div class="offline" hidden>
+      <p class="offline-title"></p>
+      <p class="offline-text"></p>
+    </div>
+    <ol class="thread" aria-live="polite"></ol>
+    <div class="prompts"></div>
+    <form class="composer">
+      <label class="sr" for="q">Your question</label>
+      <textarea id="q" rows="2" maxlength="1500" placeholder="Ask a question about the subject…"></textarea>
+      <div class="composer-bar">
+        <span class="hint mono">Enter to send · Shift+Enter for a new line</span>
+        <button type="submit" class="ask">Ask</button>
+      </div>
+    </form>
+  </section>
+</template>
+
+<template id="tpl-empty">
+  <section class="sheet-head">
+    <p class="kicker mono"></p>
+    <h1 class="title"></h1>
+    <p class="status"><i class="dot"></i>Weights not available</p>
+    <dl class="facts mono"></dl>
+  </section>
+  <section class="vacant">
+    <div class="vacant-plate" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="vacant-text">This agent has not been trained yet, so there is nothing to ask. It will open here, with its test scores, as soon as its weights are ready.</p>
+  </section>
+</template>
+
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

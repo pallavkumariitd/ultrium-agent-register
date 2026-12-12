@@ -1,0 +1,56 @@
+{
+  "updated": "2026-12-12",
+  "base_model": "BioMistral-7B",
+  "agents": [
+    {"id": "diagnosis_agent", "name": "Diagnosis", "group": "Core clinical", "tier": "P1", "temperature": 0.2},
+    {"id": "medication_agent", "name": "Medication", "group": "Core clinical", "tier": "P1", "temperature": 0.1},
+    {"id": "symptoms_agent", "name": "Symptoms", "group": "Core clinical", "tier": "P1", "temperature": 0.3},
+    {"id": "lab_results_agent", "name": "Lab Results", "group": "Core clinical", "tier": "P1", "temperature": 0.2},
+    {"id": "drug_interactions_agent", "name": "Drug Interactions", "group": "Core clinical", "tier": "P1", "temperature": 0.1},
+    {"id": "chronic_disease_agent", "name": "Chronic Disease", "group": "Core clinical", "tier": "P1", "temperature": 0.2},
+    {"id": "mental_health_agent", "name": "Mental Health", "group": "Core clinical", "tier": "P2", "temperature": 0.5},
+    {"id": "nutrition_agent", "name": "Nutrition", "group": "Core clinical", "tier": "P2", "temperature": 0.4},
+    {"id": "fitness_agent", "name": "Fitness", "group": "Core clinical", "tier": "P2", "temperature": 0.4},
+    {"id": "sleep_agent", "name": "Sleep", "group": "Core clinical", "tier": "P2", "temperature": 0.4},
+    {"id": "emergency_triage_agent", "name": "Emergency Triage", "group": "Core clinical", "tier": "P1", "temperature": 0.1},
+    {"id": "wellness_agent", "name": "General Wellness", "group": "Core clinical", "tier": "P3", "temperature": 0.5},
+
+    {"id": "cardiology_agent", "name": "Cardiology", "group": "Clinical specialty", "tier": "P1", "temperature": 0.2},
+    {"id": "dermatology_agent", "name": "Dermatology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.3},
+    {"id": "gynaecology_agent", "name": "Gynaecology & Obstetrics", "group": "Clinical specialty", "tier": "P1", "temperature": 0.3},
+    {"id": "paediatrics_agent", "name": "Paediatrics", "group": "Clinical specialty", "tier": "P1", "temperature": 0.2},
+    {"id": "orthopaedics_agent", "name": "Orthopaedics", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
+    {"id": "oncology_agent", "name": "Oncology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.1},
+    {"id": "nephrology_agent", "name": "Nephrology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
+    {"id": "ophthalmology_agent", "name": "Ophthalmology", "group": "Clinical specialty", "tier": "P3", "temperature": 0.2},
+    {"id": "gastroenterology_agent", "name": "Gastroenterology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
+    {"id": "endocrinology_agent", "name": "Endocrinology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
+    {"id": "pulmonology_agent", "name": "Pulmonology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
+    {"id": "rheumatology_agent", "name": "Rheumatology", "group": "Clinical specialty", "tier": "P3", "temperature": 0.2},
+
+    {"id": "pathology_agent", "name": "Pathology", "group": "Biological foundation", "tier": "P1", "temperature": 0.2,
+     "weights": {"repo_file": "pathology_agent-v2r2-Q4_K_M.gguf", "version": "v2 round 2", "trained": "2026-12-11",
+                 "train_examples": 28642,
+                 "scores": [
+                   {"test": "MedMCQA Pathology", "n": 337, "base": 48.4, "agent": 63.2},
+                   {"test": "MedQA (US)", "n": 1273, "base": 45.0, "agent": 51.0},
+                   {"test": "PubMedQA", "n": 1000, "base": 65.7, "agent": 59.1}
+                 ],
+                 "examples": [
+                   "What is the Ghon complex and where is it found?",
+                   "How does caseous necrosis differ from coagulative necrosis?",
+                   "Why does chronic hypertension cause hyaline arteriolosclerosis?"
+                 ]}},
+    {"id": "molecular_biology_agent", "name": "Molecular Biology", "group": "Biological foundation", "tier": "P2", "temperature": 0.2},
+    {"id": "immunology_agent", "name": "Immunology", "group": "Biological foundation", "tier": "P1", "temperature": 0.3},
+    {"id": "genetics_agent", "name": "Genetics", "group": "Biological foundation", "tier": "P1", "temperature": 0.2},
+    {"id": "neuroscience_agent", "name": "Neuroscience", "group": "Biological foundation", "tier": "P2", "temperature": 0.3},
+    {"id": "cell_biology_agent", "name": "Cell Biology", "group": "Biological foundation", "tier": "P2", "temperature": 0.2},
+    {"id": "ayurveda_agent", "name": "Ayurveda", "group": "Biological foundation", "tier": "P1", "temperature": 0.4},
+    {"id": "physiology_agent", "name": "Physiology", "group": "Biological foundation", "tier": "P1", "temperature": 0.2},
+    {"id": "microbiology_agent", "name": "Microbiology", "group": "Biological foundation", "tier": "P1", "temperature": 0.2},
+    {"id": "pharmacology_foundation_agent", "name": "Pharmacology Foundation", "group": "Biological foundation", "tier": "P2", "temperature": 0.1},
+    {"id": "biochemistry_agent", "name": "Biochemistry", "group": "Biological foundation", "tier": "P2", "temperature": 0.2},
+    {"id": "anatomy_agent", "name": "Anatomy", "group": "Biological foundation", "tier": "P2", "temperature": 0.2}
+  ]
+}
