@@ -29,12 +29,12 @@
     {"id": "rheumatology_agent", "name": "Rheumatology", "group": "Clinical specialty", "tier": "P3", "temperature": 0.2},
 
     {"id": "pathology_agent", "name": "Pathology", "group": "Biological foundation", "tier": "P1", "temperature": 0.2,
-     "weights": {"repo_file": "pathology_agent-v2r2-Q4_K_M.gguf", "version": "v2 round 2", "trained": "2026-12-11",
-                 "train_examples": 28642,
+     "weights": {"repo_file": "pathology_agent-v2r3-Q4_K_M.gguf", "version": "v2 round 3", "trained": "2026-12-11",
+                 "train_examples": 42642,
                  "scores": [
                    {"test": "MedMCQA Pathology", "n": 337, "base": 48.4, "agent": 63.2},
-                   {"test": "MedQA (US)", "n": 1273, "base": 45.0, "agent": 51.0},
-                   {"test": "PubMedQA", "n": 1000, "base": 65.7, "agent": 59.1}
+                   {"test": "MedQA (US)", "n": 1273, "base": 45.0, "agent": 48.6},
+                   {"test": "PubMedQA", "n": 1000, "base": 65.7, "agent": 75.3}
                  ],
                  "examples": [
                    "What is the Ghon complex and where is it found?",
