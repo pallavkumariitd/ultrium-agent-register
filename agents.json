@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "base_model": "BioMistral-7B",
   "agents": [
     {"id": "diagnosis_agent", "name": "Diagnosis", "group": "Core clinical", "tier": "P1", "temperature": 0.2},
@@ -21,7 +21,20 @@
     {"id": "paediatrics_agent", "name": "Paediatrics", "group": "Clinical specialty", "tier": "P1", "temperature": 0.2},
     {"id": "orthopaedics_agent", "name": "Orthopaedics", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
     {"id": "oncology_agent", "name": "Oncology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.1},
-    {"id": "nephrology_agent", "name": "Nephrology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
+    {"id": "nephrology_agent", "name": "Nephrology", "group": "Clinical specialty", "tier": "P1", "temperature": 0.2,
+     "weights": {"repo_file": "nephrology_agent-v1-Q4_K_M.gguf", "version": "v1 round 1", "trained": "2026-12-15",
+                 "train_examples": 26259,
+                 "scores": [
+                   {"test": "Open-answer test (graded, % of full marks)", "n": 143, "base": 47.4, "agent": 57.0},
+                   {"test": "MedMCQA kidney questions", "n": 98, "base": 44.9, "agent": 50.0},
+                   {"test": "MedQA (US) kidney questions", "n": 149, "base": 37.6, "agent": 40.9},
+                   {"test": "MedMCQA all subjects", "n": 4183, "base": 42.4, "agent": 46.6}
+                 ],
+                 "examples": [
+                   "How does chronic kidney disease lead to anaemia?",
+                   "What distinguishes nephrotic from nephritic syndrome?",
+                   "What does a high anion gap metabolic acidosis with a normal osmolar gap suggest?"
+                 ]}},
     {"id": "ophthalmology_agent", "name": "Ophthalmology", "group": "Clinical specialty", "tier": "P3", "temperature": 0.2},
     {"id": "gastroenterology_agent", "name": "Gastroenterology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},
     {"id": "endocrinology_agent", "name": "Endocrinology", "group": "Clinical specialty", "tier": "P2", "temperature": 0.2},

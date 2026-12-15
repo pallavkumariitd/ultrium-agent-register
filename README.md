@@ -17,8 +17,8 @@ questions, and (once the answer server is running) a place to ask the trained on
 Needs AWS credits; a g4dn.xlarge (NVIDIA T4) uses about $0.58/hour, about $420/month if always on.
 1. `aws configure` on the laptop (access key of a user allowed to use EC2, S3 and SSM; region `ap-south-1`).
 2. `bash deploy/aws/launch.sh bucket`
-3. `bash deploy/aws/launch.sh upload-url pathology_agent-v2r2-Q4_K_M.gguf` → on Pragya (login03, proxy on):
-   `curl -T ~/flash/export/pathology_agent-v2r2-Q4_K_M.gguf "<link>"`
+3. `bash deploy/aws/launch.sh upload-url pathology_agent-v2r3-Q4_K_M.gguf` → on Pragya (login03, proxy on):
+   `curl -T ~/flash/export/pathology_agent-v2r3-Q4_K_M.gguf "<link>"`
 4. `bash deploy/aws/launch.sh up` → prints `https://<address>.sslip.io`; `launch.sh status` until it answers.
 5. Put that address in `config.js`, push. The page switches on questions by itself.
 6. Set an AWS Budget alert so credits cannot run out unnoticed.
